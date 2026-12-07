@@ -1,0 +1,7 @@
+out/
+assets/*
+!assets/.keep
+scenes/
+__pycache__/
+sfx/out/*.wav
+styles/picker/

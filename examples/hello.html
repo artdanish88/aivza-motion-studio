@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- AIVZA Motion Studio example: one 8-second scene that works in ANY of the 20 styles.
+     Preview: open in a browser (add ?style=fintech to switch style). Render: python engine/render.py examples/hello.html out/hello.mp4 -->
+<html><head><meta charset="utf-8"><title>hello</title>
+<link rel="stylesheet" href="../styles/fonts.css"><link rel="stylesheet" href="../styles/styles.css">
+<style>
+  #scene { position:absolute; inset:0; }
+  .center { position:absolute; left:0; right:0; text-align:center; }
+</style></head>
+<body><div id="stage"><div class="m-bg"></div><div class="m-grid" style="opacity:.5"></div>
+<div id="scene">
+  <div class="center m-kicker" id="kick" style="top:250px">AIVZA Motion Studio</div>
+  <h1 class="center m-title" id="title" style="top:300px">Any style. <em>Zero</em> After Effects.</h1>
+  <div class="center m-sub" id="sub" style="top:470px">HTML in, MP4 out, on your laptop CPU.</div>
+  <div class="m-card c" style="left:330px;top:620px;width:340px"><div class="m-kicker">Engine</div><div class="m-num" style="font-size:96px" id="n1">0</div><div class="m-sub" style="font-size:24px">frames, exact</div></div>
+  <div class="m-card c" style="left:790px;top:620px;width:340px"><div class="m-kicker">Styles</div><div class="m-num" style="font-size:96px" id="n2">0</div><div class="m-sub" style="font-size:24px">ready to use</div></div>
+  <div class="m-card c" style="left:1250px;top:620px;width:340px"><div class="m-kicker">Sounds</div><div class="m-num" style="font-size:96px" id="n3">0</div><div class="m-sub" style="font-size:24px">made with math</div></div>
+</div></div>
+<script src="../engine/motion.js"></script><script src="../fx/fx.js"></script>
+<script>
+  const style = new URLSearchParams(location.search).get('style') || 'lavender';
+  document.body.className = 'st-' + style;
+  const S = Motion.scene({ duration: 8 });
+  S.at(.2, '#kick', { from: { y: 20, opacity: 0 }, dur: .5 })
+   .words(.4, '#title', .09)
+   .at(1.4, '#sub', { from: { y: 24, opacity: 0, blur: 8 }, dur: .6 })
+   .stagger(2.2, '.c', .15, { from: { y: 80, scale: .85, opacity: 0 }, ease: Motion.ease.spring(190, 16), dur: .9 })
+   .count(2.4, '#n1', 240, 1.4).count(2.55, '#n2', 20, 1.2).count(2.7, '#n3', 50, 1.2)
+   .sfx(.4, 'whoosh_3', -10).sfx(2.2, 'pop_1', -8).sfx(2.35, 'pop_2', -8).sfx(2.5, 'pop_3', -8).sfx(5.6, 'impact_soft', -6);
+  FX.add('marker', { t0: 1.0, target: '#title em', dur: .5 })
+    .add('burst', { t0: 5.6, x: 960, y: 380, count: 46, color: 'var(--acc)' })
+    .add('sparkle', { t0: 3.4, t1: 8, x: 960, y: 760, w: 1500, h: 260, color: 'var(--acc)' })
+    .add('grain', { t0: 0, t1: 8, amount: .05 });
+  S.at(5.6, '#scene', { from: { scale: 1 }, to: { scale: 1.035 }, dur: 2.4, ease: 'sineInOut' });
+  Motion.start(S);
+</script></body></html>

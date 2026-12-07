@@ -1,0 +1,72 @@
+/* AIVZA Motion Studio - styles.css (MIT, (c) 2026 AIVZA)
+   20 visual styles as body classes. Every style sets the same tokens, so one scene can switch style with one word:
+   <body class="st-swiss">  ...  <h1 class="m-title">Make it <em>move</em></h1>
+   Components: .m-bg .m-title (em = accent) .m-kicker .m-sub .m-card .m-chip .m-num .m-pill .m-grid
+   Fonts: Google Fonts loaded on demand by styles/fonts.css (system fallbacks are set). */
+:root { --bg:#fff; --bg2:#f2f2f2; --ink:#111; --muted:#666; --acc:#2f55ff; --acc2:#ff6a3d; --card:#fff; --cardInk:#111;
+  --line:rgba(0,0,0,.08); --radius:18px; --shadow:0 20px 60px rgba(0,0,0,.12); --font:'Inter',system-ui,sans-serif;
+  --display:'Inter',system-ui,sans-serif; --weight:800; --track:-.03em; --upper:none; --texture:none; }
+html, body { margin:0; background:#000; }
+#stage { position:relative; width:1920px; height:1080px; overflow:hidden; font-family:var(--font); color:var(--ink); background:var(--bg); }
+.m-bg { position:absolute; inset:0; background:var(--bg); }
+.m-bg::after { content:''; position:absolute; inset:0; background:var(--texture); pointer-events:none; }
+.m-title { display:block; width:max-content; max-width:none; margin-left:auto !important; margin-right:auto !important; font-family:var(--display); font-weight:var(--weight); letter-spacing:var(--track); text-transform:var(--upper); line-height:1.02; margin:0; font-size:120px; color:var(--ink); }
+.m-title em { font-style:normal; color:var(--acc); }
+.m-title .mw, .m-sub .mw { margin-right:.24em; }
+.m-kicker { font:700 26px var(--font); letter-spacing:.22em; text-transform:uppercase; color:var(--acc); }
+.m-sub { font:500 34px/1.4 var(--font); color:var(--muted); }
+.m-card { position:absolute; background:var(--card); color:var(--cardInk); border-radius:var(--radius); box-shadow:var(--shadow); padding:32px 36px; border:1px solid var(--line); }
+.m-chip { display:inline-block; font:700 24px var(--font); padding:10px 20px; border-radius:999px; background:var(--acc); color:var(--bg); }
+.m-pill { display:inline-block; font:650 28px var(--font); padding:14px 28px; border-radius:16px; background:var(--ink); color:var(--bg); }
+.m-num { font-family:var(--display); font-weight:900; font-size:180px; letter-spacing:-.04em; color:var(--acc); line-height:1; }
+.m-grid { position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:80px 80px; }
+
+/* 1 Swiss Editorial: white, black grotesk, one red accent, strict grid */
+.st-swiss { --bg:#f4f1ea; --ink:#111; --muted:#555; --acc:#e1251b; --acc2:#111; --card:#fff; --radius:0; --shadow:none; --line:rgba(0,0,0,.14); --display:'Archivo','Helvetica Neue',Arial,sans-serif; --weight:900; --track:-.04em; }
+/* 2 Dark Fintech Glass: navy, frosted cards, mint + violet */
+.st-fintech { --bg:radial-gradient(1200px 700px at 80% 0%,#23306b,#0a0f24 70%); --ink:#eef2ff; --muted:#93a0c8; --acc:#3df5b0; --acc2:#8a6cff; --card:rgba(255,255,255,.07); --cardInk:#eef2ff; --line:rgba(255,255,255,.14); --shadow:0 30px 80px rgba(0,0,0,.45); --radius:24px; }
+/* 3 Apple Minimal: pure white, huge thin type, soft grey cards */
+.st-apple { --bg:#fbfbfd; --ink:#1d1d1f; --muted:#86868b; --acc:#0071e3; --card:#fff; --shadow:0 30px 70px rgba(0,0,0,.08); --radius:28px; --weight:700; --track:-.035em; }
+/* 4 Documentary: dark film grade, serif titles, amber */
+.st-doc { --bg:linear-gradient(180deg,#151413,#0b0a09); --ink:#f1e9dc; --muted:#a79d8d; --acc:#f2a541; --card:#1e1c1a; --cardInk:#f1e9dc; --line:rgba(255,255,255,.1); --display:'DM Serif Display',Georgia,serif; --weight:400; --track:-.01em; --radius:6px; --texture:radial-gradient(transparent 55%,rgba(0,0,0,.55)); }
+/* 5 Soft Lavender UI (AIVZA v6) */
+.st-lavender { --bg:linear-gradient(135deg,#e3ecff,#eef0ff 45%,#e6deff); --ink:#11131a; --muted:#6b7190; --acc:#4b3df5; --card:#fff; --shadow:0 22px 60px rgba(60,70,140,.16); --radius:20px; }
+/* 6 Newsprint Dossier: paper, typewriter, red stamps */
+.st-news { --bg:#efe6d2; --ink:#1b1a17; --muted:#5d574b; --acc:#b3261e; --card:#f8f2e4; --line:rgba(0,0,0,.18); --display:'Playfair Display',Georgia,serif; --font:'Courier Prime','Courier New',monospace; --weight:900; --radius:2px; --shadow:2px 3px 0 rgba(0,0,0,.25); }
+/* 7 Neon Cyber: black, magenta + cyan glow */
+.st-neon { --bg:radial-gradient(900px 600px at 50% 50%,#1a0b2e,#05030b 75%); --ink:#fff; --muted:#a39cc2; --acc:#ff2bd6; --acc2:#19f3ff; --card:rgba(20,10,40,.8); --cardInk:#fff; --line:rgba(255,43,214,.35); --shadow:0 0 40px rgba(255,43,214,.35); --upper:uppercase; --track:.02em; }
+/* 8 Brutalist: yellow, thick black borders, offset shadow */
+.st-brutal { --bg:#ffe14a; --ink:#000; --muted:#222; --acc:#000; --card:#fff; --radius:0; --shadow:10px 10px 0 #000; --line:#000; --weight:900; --upper:uppercase; }
+/* 9 Pastel Pop: candy colours, rounded */
+.st-pastel { --bg:#fff4ec; --ink:#2b2240; --muted:#7a6f90; --acc:#ff6fa8; --acc2:#6fd6c4; --card:#fff; --radius:36px; --shadow:0 18px 0 rgba(255,111,168,.18); }
+/* 10 Blueprint: blue paper, white lines, mono */
+.st-blueprint { --bg:#0d3b8c; --ink:#eaf2ff; --muted:#a9c3ef; --acc:#ffffff; --card:rgba(255,255,255,.06); --cardInk:#eaf2ff; --line:rgba(255,255,255,.22); --font:'JetBrains Mono',Consolas,monospace; --radius:4px; --shadow:none; }
+/* 11 Luxury: black + gold serif */
+.st-luxury { --bg:#0c0b09; --ink:#f4ede0; --muted:#9b917f; --acc:#d6b46a; --card:#15130f; --cardInk:#f4ede0; --line:rgba(214,180,106,.3); --display:'Cormorant Garamond',Georgia,serif; --weight:600; --track:.01em; --radius:2px; }
+/* 12 Retro 80s: sunset gradient, chrome type */
+.st-retro { --bg:linear-gradient(180deg,#1b0638 0%,#6a1b6b 55%,#ff7b54 100%); --ink:#fff; --muted:#ffd6f2; --acc:#ffe14a; --card:rgba(0,0,0,.35); --cardInk:#fff; --upper:uppercase; --track:.04em; --radius:10px; }
+/* 13 Clean SaaS: white, indigo, crisp cards */
+.st-saas { --bg:#f7f8fc; --ink:#0f172a; --muted:#64748b; --acc:#6366f1; --card:#fff; --radius:16px; --shadow:0 10px 30px rgba(15,23,42,.08); }
+/* 14 Chalkboard: dark green, chalk white, hand feel */
+.st-chalk { --bg:#1f3a2e; --ink:#f3f1e8; --muted:#b8c6ba; --acc:#ffd166; --card:rgba(255,255,255,.06); --cardInk:#f3f1e8; --line:rgba(255,255,255,.2); --display:'Caveat','Comic Sans MS',cursive; --weight:700; --radius:8px; --shadow:none; }
+/* 15 Data Terminal: black, green phosphor, mono */
+.st-terminal { --bg:#050806; --ink:#c8ffd4; --muted:#5fa36f; --acc:#38ff6a; --card:#0a110c; --cardInk:#c8ffd4; --line:rgba(56,255,106,.25); --font:'JetBrains Mono',Consolas,monospace; --display:'JetBrains Mono',Consolas,monospace; --radius:4px; --shadow:0 0 30px rgba(56,255,106,.15); }
+/* 16 Magazine: big serif + photo frames, warm white */
+.st-magazine { --bg:#fbf7f0; --ink:#121212; --muted:#6b6257; --acc:#d9472b; --card:#fff; --display:'Playfair Display',Georgia,serif; --weight:800; --radius:0; --shadow:0 2px 0 rgba(0,0,0,.08); }
+/* 17 Kids Bright: primary colours, round, bouncy */
+.st-kids { --bg:#4cc9f0; --ink:#1b1b1b; --muted:#1b1b1b; --acc:#ff595e; --acc2:#ffca3a; --card:#fff; --radius:40px; --shadow:0 12px 0 rgba(0,0,0,.18); --display:'Baloo 2','Arial Rounded MT Bold',sans-serif; }
+/* 18 Monochrome Bold: black/white only, huge type */
+.st-mono { --bg:#000; --ink:#fff; --muted:#9a9a9a; --acc:#fff; --card:#111; --cardInk:#fff; --line:rgba(255,255,255,.2); --upper:uppercase; --weight:900; --track:-.05em; --radius:0; --shadow:none; }
+/* 19 Gradient Mesh: vivid blurred mesh, glass */
+.st-mesh { --bg:radial-gradient(800px 600px at 15% 20%,#ff8bd1 0,transparent 60%),radial-gradient(900px 700px at 85% 30%,#7cc6ff 0,transparent 60%),radial-gradient(900px 700px at 50% 100%,#b18cff 0,transparent 60%),#f6f2ff; --ink:#140f2b; --muted:#4c4570; --acc:#5b2bff; --card:rgba(255,255,255,.55); --radius:28px; }
+/* 20 Sports Broadcast: dark, diagonal bars, red + yellow */
+.st-sports { --bg:linear-gradient(115deg,#0b0f1a 60%,#c8102e 60%,#c8102e 64%,#0b0f1a 64%); --ink:#fff; --muted:#c0c6d4; --acc:#ffd100; --card:#141a2a; --cardInk:#fff; --upper:uppercase; --skew:-8deg; --radius:4px; --weight:900; }
+
+/* style-specific touches */
+.st-neon .m-title { text-shadow:0 0 24px var(--acc), 0 0 2px #fff; }
+.st-brutal .m-card { border:5px solid #000; }
+.st-retro .m-title, .st-retro .m-title .mw { background:linear-gradient(180deg,#ffffff 0%,#9be7ff 46%,#ff7bd5 54%,#ffe14a 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.st-luxury .m-title em, .st-doc .m-title em, .st-magazine .m-title em, .st-news .m-title em { font-style:italic; }
+.st-sports .m-card { transform:skewX(var(--skew)); }
+.st-fintech .m-card, .st-mesh .m-card { backdrop-filter:blur(18px); }
+.st-terminal .m-title::after { content:'_'; color:var(--acc); }

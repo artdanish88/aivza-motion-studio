@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- AIVZA Motion Studio: voiceover explainer TEMPLATE. Copy to scenes/video.html and fill the BEATS list.
+     With assets/voice.words.js present, every beat starts on its cue word; without it, beats use their fallback time.
+     Render: python engine/render.py scenes/video.html out/video.mp4 --voice assets/voice.mp3 -->
+<html><head><meta charset="utf-8"><title>explainer</title>
+<link rel="stylesheet" href="../styles/fonts.css"><link rel="stylesheet" href="../styles/styles.css">
+<style>
+  #scene { position:absolute; inset:0; }
+  .beat { position:absolute; inset:0; opacity:0; }
+  .center { position:absolute; left:0; right:0; text-align:center; }
+  .row { position:absolute; left:0; right:0; display:flex; justify-content:center; gap:40px; }
+  .row .m-card { position:relative; width:380px; padding:36px 40px; }
+</style>
+<script src="../assets/voice.words.js" onerror="window.WORDS=[]"></script>
+</head>
+<body class="st-lavender"><div id="stage"><div class="m-bg"></div>
+<div id="scene">
+  <!-- BEAT 1: hook -->
+  <section class="beat" id="b1">
+    <div class="center m-kicker" style="top:300px">The problem</div>
+    <h1 class="center m-title" style="top:350px">Motion graphics cost <em>$500</em> a minute</h1>
+  </section>
+  <!-- BEAT 2: three points -->
+  <section class="beat" id="b2">
+    <h1 class="center m-title" style="top:200px">Now it takes <em>three</em> steps</h1>
+    <div class="row" style="top:460px">
+      <div class="m-card p"><div class="m-kicker">01</div><div class="m-title" style="font-size:80px;margin:0">Voice</div></div>
+      <div class="m-card p"><div class="m-kicker">02</div><div class="m-title" style="font-size:80px;margin:0">Style</div></div>
+      <div class="m-card p"><div class="m-kicker">03</div><div class="m-title" style="font-size:80px;margin:0">Render</div></div>
+    </div>
+  </section>
+  <!-- BEAT 3: big number -->
+  <section class="beat" id="b3">
+    <div class="center m-num" id="num" style="top:330px;font-size:220px">0</div>
+    <div class="center m-sub" style="top:600px">frames rendered on a laptop CPU</div>
+  </section>
+</div></div>
+<script src="../engine/motion.js"></script><script src="../fx/fx.js"></script>
+<script>
+  const S = Motion.scene({ duration: 14 });
+  const at = (word, fallback) => (window.WORDS && WORDS.length ? S.cue(word) : fallback);
+  // [section, start, end]  -> each beat fades in on its cue word and out before the next one
+  const BEATS = [['#b1', at('motion', 0.3), at('now', 4.6)], ['#b2', at('now', 4.6), at('frames', 9.2)], ['#b3', at('frames', 9.2), 14]];
+  BEATS.forEach(([sel, t0, t1]) => S.at(t0, sel, { from: { opacity: 0 }, to: { opacity: 1 }, dur: .25, ease: 'cubicOut', until: t1 - .3 }));
+  S.words(BEATS[0][1] + .1, '#b1 .m-title', .08).sfx(BEATS[0][1], 'whoosh_1', -12);
+  FX.add('marker', { t0: BEATS[0][1] + .9, target: '#b1 em' });
+  S.words(BEATS[1][1] + .1, '#b2 .m-title', .07).stagger(BEATS[1][1] + .8, '#b2 .p', .14, { from: { y: 70, scale: .85, opacity: 0 }, ease: Motion.ease.spring(190, 16), dur: .9 });
+  [0, 1, 2].forEach(i => S.sfx(BEATS[1][1] + .8 + i * .14, 'pop_' + (i + 1), -10));
+  S.at(BEATS[2][1], '#num', { from: { scale: .7, opacity: 0 }, ease: 'backOut', dur: .7 }).count(BEATS[2][1] + .1, '#num', 10800, 1.6).sfx(BEATS[2][1] + 1.7, 'ding_1', -10);
+  FX.add('burst', { t0: BEATS[2][1] + 1.7, x: 960, y: 440, color: 'var(--acc)' }).add('grain', { t0: 0, t1: 14, amount: .04 });
+  Motion.start(S);
+</script></body></html>
