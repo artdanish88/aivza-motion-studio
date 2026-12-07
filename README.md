@@ -64,6 +64,17 @@ Open `out/hello.mp4`. That is an 8-second animated title with effects and sounds
    ```
 More copy-paste prompts: [`docs/PROMPTS.md`](docs/PROMPTS.md).
 
+### What it made (real Antigravity runs, one frame per second)
+Same 24-second voiceover ("Why your phone battery dies in the cold"), Gemini 4 Neon, rendered on a laptop CPU.
+
+**Blueprint style** (after the visual richness rules: 1,147 lines of scene code, 19 word-timed sounds, quality check 0 problems):
+![Blueprint demo](docs/img/demo_blueprint.jpg)
+
+**Documentary style**, from one sentence: *"Make the same video in the documentary style."*
+![Documentary demo](docs/img/demo_documentary.jpg)
+
+**Tip:** if your first render looks like titles on an empty background, say *"Follow the Visual richness rules in the motion-studio skill and rebuild."* The renderer also prints a `LOW DETAIL` warning for mostly empty frames.
+
 ## 4. How a scene works (for beginners)
 A scene is an HTML page with 3 parts:
 ```html
