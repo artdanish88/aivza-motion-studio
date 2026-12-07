@@ -52,6 +52,10 @@ with sync_playwright() as p:
             im = Image.open(io.BytesIO(jpg)).convert("RGB").resize((384, int(384 * H / W)))
             st = ImageStat.Stat(im.convert("L"))
             if st.stddev[0] < 3 and t >= .5: problems.append(f"{t:6.2f}s looks empty (flat colour)")
+            else:  # share of pixels that differ clearly from the most common (background) tone
+                g = im.convert("L").resize((96, 54)); px = list(g.getdata()); bg = max(set(px), key=px.count)
+                busy = sum(1 for v in px if abs(v - bg) > 18) / len(px)
+                if busy < .08 and t >= .5: problems.append(f"{t:6.2f}s LOW DETAIL ({busy:.0%} of the frame has content)")
             sheet.append(im)
         print(f"\r  frame {i}/{n}", end="", flush=True)
     ff.stdin.close(); ff.wait(); b.close(); print()
