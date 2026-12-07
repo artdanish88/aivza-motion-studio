@@ -15,7 +15,7 @@ You (or your AI agent in Google Antigravity, Claude Code or any agent that reads
 | **50 sound effects** | Whooshes, pops, clicks, risers, impacts, dings, glitches, typing, UI sounds. Made with math, so they are 100% yours. Plus a music beat finder | `sfx/` |
 | **6 AI skills** | Teach your agent the full workflow: studio, style picker, motion principles, effects, sound design, quality check | `.agents/skills/` |
 
-Made by **AIVZA**, written from scratch, MIT licensed. Watch the tutorial on [AIVZA on YouTube](https://www.youtube.com/channel/UCQbynLeXpzu_2AysvKvLLdQ).
+Made by **AIVZA**, written from scratch, MIT licensed. **Video tutorial (step by step):** [AI Motion Graphics for Free (No After Effects)](https://www.youtube.com/watch?v=uUQSCnx8RI0) · more on [AIVZA](https://www.youtube.com/channel/UCQbynLeXpzu_2AysvKvLLdQ).
 
 ---
 
